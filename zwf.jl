@@ -63,7 +63,7 @@ end
     :kcat = :Vmax / (:Enzyme * 100e-6 * 1000), # 1/s
 )
 
-# filter out bad replicates, easiest to just pick the bad values here since I don't label then earlier...
+# filter out bad replicates (concentration too low to measure accurately), easiest to just pick the bad values here since I don't label then earlier...
 @rsubset!(kdf, !(:Species == "VN" && :kcat > 40)) 
 @rsubset!(kdf, !(:Species == "EC" && :kcat > 90))
 
